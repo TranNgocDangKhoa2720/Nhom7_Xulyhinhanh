@@ -1,0 +1,28 @@
+Split: valid
+Images evaluated: 616
+Gaussian blur: 0
+Mean Otsu threshold: 115.6705
+
+Metrics are reported in two ways:
+- Macro: average of per-image metrics.
+- Micro: metrics computed from total pixel-level TP/FP/FN across the split.
+
+[BRIGHT]
+Macro IoU: 0.150841
+Macro Dice: 0.192391
+Macro Precision: 0.193056
+Macro Recall: 0.315370
+Micro IoU: 0.051067
+Micro Dice: 0.097173
+Micro Precision: 0.063353
+Micro Recall: 0.208445
+
+[DARK]
+Macro IoU: 0.180317
+Macro Dice: 0.254431
+Macro Precision: 0.184071
+Macro Recall: 0.684630
+Micro IoU: 0.149521
+Micro Dice: 0.260144
+Micro Precision: 0.155649
+Micro Recall: 0.791555

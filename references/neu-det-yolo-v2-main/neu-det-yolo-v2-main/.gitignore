@@ -1,0 +1,6 @@
+/runs
+/yolov8s.pt
+**/images/
+**/labels/
+*.cache
+*.pt

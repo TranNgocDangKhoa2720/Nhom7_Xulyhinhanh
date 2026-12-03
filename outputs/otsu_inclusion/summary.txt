@@ -1,0 +1,7 @@
+Image: inclusion_98.jpg
+Image size: 200 x 200
+Otsu threshold: 89.00
+Gaussian blur: 0
+Polarity: both
+Bright foreground: 44.91%
+Dark foreground: 55.09%

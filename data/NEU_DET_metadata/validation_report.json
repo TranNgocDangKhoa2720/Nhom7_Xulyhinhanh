@@ -1,0 +1,2952 @@
+{
+  "schema_version": "1.0",
+  "feature": "001-neu-det-data-preparation",
+  "generated_at": "2026-11-20T10:25:33Z",
+  "source": {
+    "root": "/home/thu/AI_Industrial_Defect/NEU-DET/NEU-DET",
+    "subsets": [
+      "train",
+      "validation"
+    ],
+    "fingerprint": {
+      "algorithm": "sha256",
+      "tree_sha256": "sha256:20cc610aecae7d3395810603df95db349a5b7f9e4be5446d6193a94abbff7218",
+      "status": "verified_unchanged",
+      "after_tree_sha256": "sha256:20cc610aecae7d3395810603df95db349a5b7f9e4be5446d6193a94abbff7218",
+      "verified_after_run": true,
+      "changed": [],
+      "error": null
+    }
+  },
+  "config": {
+    "seed": 42,
+    "ratios": {
+      "train": 0.75,
+      "validation": 0.15,
+      "test": 0.1
+    },
+    "on_anomaly": "quarantine",
+    "stratification": "multilabel_iterative",
+    "duplicate_policy": "content_group_atomic",
+    "class_mapping": [
+      {
+        "id": 0,
+        "name": "crazing"
+      },
+      {
+        "id": 1,
+        "name": "inclusion"
+      },
+      {
+        "id": 2,
+        "name": "patches"
+      },
+      {
+        "id": 3,
+        "name": "pitted_surface"
+      },
+      {
+        "id": 4,
+        "name": "rolled-in_scale"
+      },
+      {
+        "id": 5,
+        "name": "scratches"
+      }
+    ]
+  },
+  "summary": {
+    "source_images": 1800,
+    "source_annotations": 1800,
+    "matched_samples": 1800,
+    "unpaired_images": 0,
+    "unpaired_annotations": 0,
+    "eligible_samples": 1798,
+    "quarantined_samples": 2,
+    "unwritten_samples": 0,
+    "written_samples": 1798,
+    "accounted_images": 1800,
+    "accounting_ok": true,
+    "objects_total": 4183,
+    "objects_by_class": {
+      "0": 689,
+      "1": 1011,
+      "2": 875,
+      "3": 432,
+      "4": 628,
+      "5": 548
+    },
+    "anomaly_counts": {
+      "missing_xml": 0,
+      "missing_image": 0,
+      "ambiguous_pairing": 0,
+      "invalid_xml": 0,
+      "unknown_class": 0,
+      "invalid_bbox": 0,
+      "corrupt_image": 0,
+      "empty_annotation": 0,
+      "size_mismatch": 0,
+      "filename_mismatch": 174,
+      "duplicate_content": 2,
+      "split_distribution_deviation": 0,
+      "split_class_absent": 0,
+      "source_tree_changed": 0,
+      "unsupported_file": 2
+    }
+  },
+  "gate": {
+    "status": "pass_with_quarantine",
+    "blocking_errors": 2,
+    "warnings": 174
+  },
+  "anomalies": [
+    {
+      "code": "duplicate_content",
+      "severity": "error",
+      "scope": "sample",
+      "sample_id": "train/patches_101",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_101.jpg",
+        "train/annotations/patches_101.xml"
+      ],
+      "reason": "image content is duplicated but normalized labels differ across group members",
+      "details": {
+        "group_id": "sha256:4d2de82731b86cdbc7a66f2a9bfb01074bb4cb65e47bccf06b66470d53857071",
+        "sha256": "sha256:4d2de82731b86cdbc7a66f2a9bfb01074bb4cb65e47bccf06b66470d53857071",
+        "member_count": 2,
+        "labels_consistent": false
+      }
+    },
+    {
+      "code": "duplicate_content",
+      "severity": "error",
+      "scope": "sample",
+      "sample_id": "train/patches_105",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_105.jpg",
+        "train/annotations/patches_105.xml"
+      ],
+      "reason": "image content is duplicated but normalized labels differ across group members",
+      "details": {
+        "group_id": "sha256:4d2de82731b86cdbc7a66f2a9bfb01074bb4cb65e47bccf06b66470d53857071",
+        "sha256": "sha256:4d2de82731b86cdbc7a66f2a9bfb01074bb4cb65e47bccf06b66470d53857071",
+        "member_count": 2,
+        "labels_consistent": false
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_104",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_104.jpg",
+        "train/annotations/patches_104.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_104",
+        "actual_filename": "patches_104.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_106",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_106.jpg",
+        "train/annotations/patches_106.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_106",
+        "actual_filename": "patches_106.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_107",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_107.jpg",
+        "train/annotations/patches_107.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_107",
+        "actual_filename": "patches_107.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_12",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_12.jpg",
+        "train/annotations/patches_12.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_12",
+        "actual_filename": "patches_12.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_157",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_157.jpg",
+        "train/annotations/patches_157.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_157",
+        "actual_filename": "patches_157.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_158",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_158.jpg",
+        "train/annotations/patches_158.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_158",
+        "actual_filename": "patches_158.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_159",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_159.jpg",
+        "train/annotations/patches_159.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_159",
+        "actual_filename": "patches_159.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_160",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_160.jpg",
+        "train/annotations/patches_160.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_160",
+        "actual_filename": "patches_160.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_161",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_161.jpg",
+        "train/annotations/patches_161.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_161",
+        "actual_filename": "patches_161.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_162",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_162.jpg",
+        "train/annotations/patches_162.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_162",
+        "actual_filename": "patches_162.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_163",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_163.jpg",
+        "train/annotations/patches_163.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_163",
+        "actual_filename": "patches_163.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_164",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_164.jpg",
+        "train/annotations/patches_164.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_164",
+        "actual_filename": "patches_164.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_166",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_166.jpg",
+        "train/annotations/patches_166.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_166",
+        "actual_filename": "patches_166.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_169",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_169.jpg",
+        "train/annotations/patches_169.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_169",
+        "actual_filename": "patches_169.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_17",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_17.jpg",
+        "train/annotations/patches_17.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_17",
+        "actual_filename": "patches_17.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_170",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_170.jpg",
+        "train/annotations/patches_170.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_170",
+        "actual_filename": "patches_170.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_173",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_173.jpg",
+        "train/annotations/patches_173.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_173",
+        "actual_filename": "patches_173.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_177",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_177.jpg",
+        "train/annotations/patches_177.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_177",
+        "actual_filename": "patches_177.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_178",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_178.jpg",
+        "train/annotations/patches_178.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_178",
+        "actual_filename": "patches_178.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_18",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_18.jpg",
+        "train/annotations/patches_18.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_18",
+        "actual_filename": "patches_18.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_180",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_180.jpg",
+        "train/annotations/patches_180.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_180",
+        "actual_filename": "patches_180.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_182",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_182.jpg",
+        "train/annotations/patches_182.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_182",
+        "actual_filename": "patches_182.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_183",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_183.jpg",
+        "train/annotations/patches_183.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_183",
+        "actual_filename": "patches_183.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_185",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_185.jpg",
+        "train/annotations/patches_185.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_185",
+        "actual_filename": "patches_185.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_186",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_186.jpg",
+        "train/annotations/patches_186.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_186",
+        "actual_filename": "patches_186.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_189",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_189.jpg",
+        "train/annotations/patches_189.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_189",
+        "actual_filename": "patches_189.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_19",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_19.jpg",
+        "train/annotations/patches_19.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_19",
+        "actual_filename": "patches_19.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_194",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_194.jpg",
+        "train/annotations/patches_194.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_194",
+        "actual_filename": "patches_194.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_196",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_196.jpg",
+        "train/annotations/patches_196.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_196",
+        "actual_filename": "patches_196.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_197",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_197.jpg",
+        "train/annotations/patches_197.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_197",
+        "actual_filename": "patches_197.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_2",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_2.jpg",
+        "train/annotations/patches_2.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_2",
+        "actual_filename": "patches_2.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_20",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_20.jpg",
+        "train/annotations/patches_20.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_20",
+        "actual_filename": "patches_20.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_200",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_200.jpg",
+        "train/annotations/patches_200.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_200",
+        "actual_filename": "patches_200.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_203",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_203.jpg",
+        "train/annotations/patches_203.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_203",
+        "actual_filename": "patches_203.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_204",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_204.jpg",
+        "train/annotations/patches_204.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_204",
+        "actual_filename": "patches_204.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_205",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_205.jpg",
+        "train/annotations/patches_205.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_205",
+        "actual_filename": "patches_205.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_207",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_207.jpg",
+        "train/annotations/patches_207.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_207",
+        "actual_filename": "patches_207.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_208",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_208.jpg",
+        "train/annotations/patches_208.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_208",
+        "actual_filename": "patches_208.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_209",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_209.jpg",
+        "train/annotations/patches_209.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_209",
+        "actual_filename": "patches_209.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_21",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_21.jpg",
+        "train/annotations/patches_21.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_21",
+        "actual_filename": "patches_21.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_22",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_22.jpg",
+        "train/annotations/patches_22.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_22",
+        "actual_filename": "patches_22.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_23",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_23.jpg",
+        "train/annotations/patches_23.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_23",
+        "actual_filename": "patches_23.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_24",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_24.jpg",
+        "train/annotations/patches_24.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_24",
+        "actual_filename": "patches_24.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_26",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_26.jpg",
+        "train/annotations/patches_26.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_26",
+        "actual_filename": "patches_26.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_28",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_28.jpg",
+        "train/annotations/patches_28.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_28",
+        "actual_filename": "patches_28.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/patches_29",
+      "source_subset": "train",
+      "paths": [
+        "train/images/patches/patches_29.jpg",
+        "train/annotations/patches_29.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "patches_29",
+        "actual_filename": "patches_29.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_1",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_1.jpg",
+        "train/annotations/pitted_surface_1.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_1",
+        "actual_filename": "pitted_surface_1.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_101",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_101.jpg",
+        "train/annotations/pitted_surface_101.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_101",
+        "actual_filename": "pitted_surface_101.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_102",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_102.jpg",
+        "train/annotations/pitted_surface_102.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_102",
+        "actual_filename": "pitted_surface_102.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_103",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_103.jpg",
+        "train/annotations/pitted_surface_103.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_103",
+        "actual_filename": "pitted_surface_103.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_104",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_104.jpg",
+        "train/annotations/pitted_surface_104.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_104",
+        "actual_filename": "pitted_surface_104.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_106",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_106.jpg",
+        "train/annotations/pitted_surface_106.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_106",
+        "actual_filename": "pitted_surface_106.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_107",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_107.jpg",
+        "train/annotations/pitted_surface_107.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_107",
+        "actual_filename": "pitted_surface_107.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_108",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_108.jpg",
+        "train/annotations/pitted_surface_108.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_108",
+        "actual_filename": "pitted_surface_108.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_109",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_109.jpg",
+        "train/annotations/pitted_surface_109.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_109",
+        "actual_filename": "pitted_surface_109.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_11",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_11.jpg",
+        "train/annotations/pitted_surface_11.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_11",
+        "actual_filename": "pitted_surface_11.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_113",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_113.jpg",
+        "train/annotations/pitted_surface_113.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_113",
+        "actual_filename": "pitted_surface_113.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_114",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_114.jpg",
+        "train/annotations/pitted_surface_114.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_114",
+        "actual_filename": "pitted_surface_114.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_116",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_116.jpg",
+        "train/annotations/pitted_surface_116.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_116",
+        "actual_filename": "pitted_surface_116.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_119",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_119.jpg",
+        "train/annotations/pitted_surface_119.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_119",
+        "actual_filename": "pitted_surface_119.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_12",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_12.jpg",
+        "train/annotations/pitted_surface_12.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_12",
+        "actual_filename": "pitted_surface_12.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_120",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_120.jpg",
+        "train/annotations/pitted_surface_120.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_120",
+        "actual_filename": "pitted_surface_120.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_121",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_121.jpg",
+        "train/annotations/pitted_surface_121.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_121",
+        "actual_filename": "pitted_surface_121.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_122",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_122.jpg",
+        "train/annotations/pitted_surface_122.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_122",
+        "actual_filename": "pitted_surface_122.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_124",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_124.jpg",
+        "train/annotations/pitted_surface_124.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_124",
+        "actual_filename": "pitted_surface_124.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_125",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_125.jpg",
+        "train/annotations/pitted_surface_125.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_125",
+        "actual_filename": "pitted_surface_125.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_126",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_126.jpg",
+        "train/annotations/pitted_surface_126.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_126",
+        "actual_filename": "pitted_surface_126.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_127",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_127.jpg",
+        "train/annotations/pitted_surface_127.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_127",
+        "actual_filename": "pitted_surface_127.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_128",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_128.jpg",
+        "train/annotations/pitted_surface_128.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_128",
+        "actual_filename": "pitted_surface_128.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_129",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_129.jpg",
+        "train/annotations/pitted_surface_129.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_129",
+        "actual_filename": "pitted_surface_129.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_131",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_131.jpg",
+        "train/annotations/pitted_surface_131.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_131",
+        "actual_filename": "pitted_surface_131.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_133",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_133.jpg",
+        "train/annotations/pitted_surface_133.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_133",
+        "actual_filename": "pitted_surface_133.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_134",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_134.jpg",
+        "train/annotations/pitted_surface_134.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_134",
+        "actual_filename": "pitted_surface_134.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_135",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_135.jpg",
+        "train/annotations/pitted_surface_135.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_135",
+        "actual_filename": "pitted_surface_135.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_136",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_136.jpg",
+        "train/annotations/pitted_surface_136.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_136",
+        "actual_filename": "pitted_surface_136.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_137",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_137.jpg",
+        "train/annotations/pitted_surface_137.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_137",
+        "actual_filename": "pitted_surface_137.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_138",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_138.jpg",
+        "train/annotations/pitted_surface_138.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_138",
+        "actual_filename": "pitted_surface_138.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_139",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_139.jpg",
+        "train/annotations/pitted_surface_139.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_139",
+        "actual_filename": "pitted_surface_139.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_14",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_14.jpg",
+        "train/annotations/pitted_surface_14.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_14",
+        "actual_filename": "pitted_surface_14.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_141",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_141.jpg",
+        "train/annotations/pitted_surface_141.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_141",
+        "actual_filename": "pitted_surface_141.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_143",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_143.jpg",
+        "train/annotations/pitted_surface_143.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_143",
+        "actual_filename": "pitted_surface_143.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_144",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_144.jpg",
+        "train/annotations/pitted_surface_144.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_144",
+        "actual_filename": "pitted_surface_144.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_145",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_145.jpg",
+        "train/annotations/pitted_surface_145.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_145",
+        "actual_filename": "pitted_surface_145.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_15",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_15.jpg",
+        "train/annotations/pitted_surface_15.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_15",
+        "actual_filename": "pitted_surface_15.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_153",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_153.jpg",
+        "train/annotations/pitted_surface_153.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_153",
+        "actual_filename": "pitted_surface_153.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_157",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_157.jpg",
+        "train/annotations/pitted_surface_157.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_157",
+        "actual_filename": "pitted_surface_157.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_16",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_16.jpg",
+        "train/annotations/pitted_surface_16.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_16",
+        "actual_filename": "pitted_surface_16.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_163",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_163.jpg",
+        "train/annotations/pitted_surface_163.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_163",
+        "actual_filename": "pitted_surface_163.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_167",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_167.jpg",
+        "train/annotations/pitted_surface_167.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_167",
+        "actual_filename": "pitted_surface_167.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_168",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_168.jpg",
+        "train/annotations/pitted_surface_168.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_168",
+        "actual_filename": "pitted_surface_168.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_169",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_169.jpg",
+        "train/annotations/pitted_surface_169.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_169",
+        "actual_filename": "pitted_surface_169.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_17",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_17.jpg",
+        "train/annotations/pitted_surface_17.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_17",
+        "actual_filename": "pitted_surface_17.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_177",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_177.jpg",
+        "train/annotations/pitted_surface_177.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_177",
+        "actual_filename": "pitted_surface_177.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_178",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_178.jpg",
+        "train/annotations/pitted_surface_178.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_178",
+        "actual_filename": "pitted_surface_178.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_179",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_179.jpg",
+        "train/annotations/pitted_surface_179.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_179",
+        "actual_filename": "pitted_surface_179.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_18",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_18.jpg",
+        "train/annotations/pitted_surface_18.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_18",
+        "actual_filename": "pitted_surface_18.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_180",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_180.jpg",
+        "train/annotations/pitted_surface_180.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_180",
+        "actual_filename": "pitted_surface_180.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_181",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_181.jpg",
+        "train/annotations/pitted_surface_181.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_181",
+        "actual_filename": "pitted_surface_181.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_184",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_184.jpg",
+        "train/annotations/pitted_surface_184.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_184",
+        "actual_filename": "pitted_surface_184.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_185",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_185.jpg",
+        "train/annotations/pitted_surface_185.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_185",
+        "actual_filename": "pitted_surface_185.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_186",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_186.jpg",
+        "train/annotations/pitted_surface_186.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_186",
+        "actual_filename": "pitted_surface_186.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_187",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_187.jpg",
+        "train/annotations/pitted_surface_187.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_187",
+        "actual_filename": "pitted_surface_187.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_188",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_188.jpg",
+        "train/annotations/pitted_surface_188.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_188",
+        "actual_filename": "pitted_surface_188.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_189",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_189.jpg",
+        "train/annotations/pitted_surface_189.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_189",
+        "actual_filename": "pitted_surface_189.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_19",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_19.jpg",
+        "train/annotations/pitted_surface_19.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_19",
+        "actual_filename": "pitted_surface_19.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_191",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_191.jpg",
+        "train/annotations/pitted_surface_191.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_191",
+        "actual_filename": "pitted_surface_191.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_192",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_192.jpg",
+        "train/annotations/pitted_surface_192.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_192",
+        "actual_filename": "pitted_surface_192.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_193",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_193.jpg",
+        "train/annotations/pitted_surface_193.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_193",
+        "actual_filename": "pitted_surface_193.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_194",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_194.jpg",
+        "train/annotations/pitted_surface_194.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_194",
+        "actual_filename": "pitted_surface_194.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_195",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_195.jpg",
+        "train/annotations/pitted_surface_195.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_195",
+        "actual_filename": "pitted_surface_195.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_196",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_196.jpg",
+        "train/annotations/pitted_surface_196.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_196",
+        "actual_filename": "pitted_surface_196.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_198",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_198.jpg",
+        "train/annotations/pitted_surface_198.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_198",
+        "actual_filename": "pitted_surface_198.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_199",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_199.jpg",
+        "train/annotations/pitted_surface_199.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_199",
+        "actual_filename": "pitted_surface_199.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_2",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_2.jpg",
+        "train/annotations/pitted_surface_2.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_2",
+        "actual_filename": "pitted_surface_2.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_20",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_20.jpg",
+        "train/annotations/pitted_surface_20.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_20",
+        "actual_filename": "pitted_surface_20.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_204",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_204.jpg",
+        "train/annotations/pitted_surface_204.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_204",
+        "actual_filename": "pitted_surface_204.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_206",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_206.jpg",
+        "train/annotations/pitted_surface_206.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_206",
+        "actual_filename": "pitted_surface_206.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_21",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_21.jpg",
+        "train/annotations/pitted_surface_21.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_21",
+        "actual_filename": "pitted_surface_21.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_23",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_23.jpg",
+        "train/annotations/pitted_surface_23.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_23",
+        "actual_filename": "pitted_surface_23.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_24",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_24.jpg",
+        "train/annotations/pitted_surface_24.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_24",
+        "actual_filename": "pitted_surface_24.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_25",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_25.jpg",
+        "train/annotations/pitted_surface_25.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_25",
+        "actual_filename": "pitted_surface_25.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_26",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_26.jpg",
+        "train/annotations/pitted_surface_26.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_26",
+        "actual_filename": "pitted_surface_26.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_27",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_27.jpg",
+        "train/annotations/pitted_surface_27.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_27",
+        "actual_filename": "pitted_surface_27.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_28",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_28.jpg",
+        "train/annotations/pitted_surface_28.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_28",
+        "actual_filename": "pitted_surface_28.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_29",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_29.jpg",
+        "train/annotations/pitted_surface_29.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_29",
+        "actual_filename": "pitted_surface_29.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_3",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_3.jpg",
+        "train/annotations/pitted_surface_3.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_3",
+        "actual_filename": "pitted_surface_3.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_30",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_30.jpg",
+        "train/annotations/pitted_surface_30.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_30",
+        "actual_filename": "pitted_surface_30.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_31",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_31.jpg",
+        "train/annotations/pitted_surface_31.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_31",
+        "actual_filename": "pitted_surface_31.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_32",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_32.jpg",
+        "train/annotations/pitted_surface_32.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_32",
+        "actual_filename": "pitted_surface_32.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_33",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_33.jpg",
+        "train/annotations/pitted_surface_33.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_33",
+        "actual_filename": "pitted_surface_33.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_36",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_36.jpg",
+        "train/annotations/pitted_surface_36.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_36",
+        "actual_filename": "pitted_surface_36.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_37",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_37.jpg",
+        "train/annotations/pitted_surface_37.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_37",
+        "actual_filename": "pitted_surface_37.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_38",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_38.jpg",
+        "train/annotations/pitted_surface_38.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_38",
+        "actual_filename": "pitted_surface_38.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_39",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_39.jpg",
+        "train/annotations/pitted_surface_39.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_39",
+        "actual_filename": "pitted_surface_39.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_4",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_4.jpg",
+        "train/annotations/pitted_surface_4.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_4",
+        "actual_filename": "pitted_surface_4.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_40",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_40.jpg",
+        "train/annotations/pitted_surface_40.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_40",
+        "actual_filename": "pitted_surface_40.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_41",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_41.jpg",
+        "train/annotations/pitted_surface_41.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_41",
+        "actual_filename": "pitted_surface_41.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_42",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_42.jpg",
+        "train/annotations/pitted_surface_42.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_42",
+        "actual_filename": "pitted_surface_42.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_46",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_46.jpg",
+        "train/annotations/pitted_surface_46.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_46",
+        "actual_filename": "pitted_surface_46.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_47",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_47.jpg",
+        "train/annotations/pitted_surface_47.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_47",
+        "actual_filename": "pitted_surface_47.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_50",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_50.jpg",
+        "train/annotations/pitted_surface_50.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_50",
+        "actual_filename": "pitted_surface_50.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_51",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_51.jpg",
+        "train/annotations/pitted_surface_51.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_51",
+        "actual_filename": "pitted_surface_51.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_52",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_52.jpg",
+        "train/annotations/pitted_surface_52.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_52",
+        "actual_filename": "pitted_surface_52.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_53",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_53.jpg",
+        "train/annotations/pitted_surface_53.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_53",
+        "actual_filename": "pitted_surface_53.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_55",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_55.jpg",
+        "train/annotations/pitted_surface_55.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_55",
+        "actual_filename": "pitted_surface_55.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_56",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_56.jpg",
+        "train/annotations/pitted_surface_56.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_56",
+        "actual_filename": "pitted_surface_56.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_57",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_57.jpg",
+        "train/annotations/pitted_surface_57.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_57",
+        "actual_filename": "pitted_surface_57.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_58",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_58.jpg",
+        "train/annotations/pitted_surface_58.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_58",
+        "actual_filename": "pitted_surface_58.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_59",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_59.jpg",
+        "train/annotations/pitted_surface_59.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_59",
+        "actual_filename": "pitted_surface_59.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_61",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_61.jpg",
+        "train/annotations/pitted_surface_61.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_61",
+        "actual_filename": "pitted_surface_61.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_62",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_62.jpg",
+        "train/annotations/pitted_surface_62.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_62",
+        "actual_filename": "pitted_surface_62.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_63",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_63.jpg",
+        "train/annotations/pitted_surface_63.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_63",
+        "actual_filename": "pitted_surface_63.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_64",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_64.jpg",
+        "train/annotations/pitted_surface_64.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_64",
+        "actual_filename": "pitted_surface_64.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_69",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_69.jpg",
+        "train/annotations/pitted_surface_69.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_69",
+        "actual_filename": "pitted_surface_69.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_70",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_70.jpg",
+        "train/annotations/pitted_surface_70.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_70",
+        "actual_filename": "pitted_surface_70.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_74",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_74.jpg",
+        "train/annotations/pitted_surface_74.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_74",
+        "actual_filename": "pitted_surface_74.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_76",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_76.jpg",
+        "train/annotations/pitted_surface_76.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_76",
+        "actual_filename": "pitted_surface_76.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_77",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_77.jpg",
+        "train/annotations/pitted_surface_77.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_77",
+        "actual_filename": "pitted_surface_77.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_79",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_79.jpg",
+        "train/annotations/pitted_surface_79.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_79",
+        "actual_filename": "pitted_surface_79.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_8",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_8.jpg",
+        "train/annotations/pitted_surface_8.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_8",
+        "actual_filename": "pitted_surface_8.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_80",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_80.jpg",
+        "train/annotations/pitted_surface_80.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_80",
+        "actual_filename": "pitted_surface_80.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_81",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_81.jpg",
+        "train/annotations/pitted_surface_81.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_81",
+        "actual_filename": "pitted_surface_81.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_82",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_82.jpg",
+        "train/annotations/pitted_surface_82.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_82",
+        "actual_filename": "pitted_surface_82.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_83",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_83.jpg",
+        "train/annotations/pitted_surface_83.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_83",
+        "actual_filename": "pitted_surface_83.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_85",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_85.jpg",
+        "train/annotations/pitted_surface_85.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_85",
+        "actual_filename": "pitted_surface_85.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_88",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_88.jpg",
+        "train/annotations/pitted_surface_88.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_88",
+        "actual_filename": "pitted_surface_88.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_9",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_9.jpg",
+        "train/annotations/pitted_surface_9.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_9",
+        "actual_filename": "pitted_surface_9.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_91",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_91.jpg",
+        "train/annotations/pitted_surface_91.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_91",
+        "actual_filename": "pitted_surface_91.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_92",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_92.jpg",
+        "train/annotations/pitted_surface_92.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_92",
+        "actual_filename": "pitted_surface_92.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_95",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_95.jpg",
+        "train/annotations/pitted_surface_95.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_95",
+        "actual_filename": "pitted_surface_95.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_96",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_96.jpg",
+        "train/annotations/pitted_surface_96.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_96",
+        "actual_filename": "pitted_surface_96.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_97",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_97.jpg",
+        "train/annotations/pitted_surface_97.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_97",
+        "actual_filename": "pitted_surface_97.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_98",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_98.jpg",
+        "train/annotations/pitted_surface_98.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_98",
+        "actual_filename": "pitted_surface_98.jpg"
+      }
+    },
+    {
+      "code": "filename_mismatch",
+      "severity": "warning",
+      "scope": "annotation",
+      "sample_id": "train/pitted_surface_99",
+      "source_subset": "train",
+      "paths": [
+        "train/images/pitted_surface/pitted_surface_99.jpg",
+        "train/annotations/pitted_surface_99.xml"
+      ],
+      "reason": "XML <filename> basename does not match the paired image filename",
+      "details": {
+        "declared_filename": "pitted_surface_99",
+        "actual_filename": "pitted_surface_99.jpg"
+      }
+    },
+    {
+      "code": "unsupported_file",
+      "severity": "info",
+      "scope": "dataset",
+      "sample_id": null,
+      "source_subset": null,
+      "paths": [
+        "check_neudet.py"
+      ],
+      "reason": "file is outside every recognised subset directory; file ignored",
+      "details": {
+        "extension": ".py"
+      }
+    },
+    {
+      "code": "unsupported_file",
+      "severity": "info",
+      "scope": "dataset",
+      "sample_id": null,
+      "source_subset": "validation",
+      "paths": [
+        "validation/annotations/crazing_240.xml.bak"
+      ],
+      "reason": "file extension is not '.xml'; file ignored",
+      "details": {
+        "extension": ".bak"
+      }
+    }
+  ]
+}
